@@ -1,0 +1,47 @@
+name: Release Userscript
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate syntax and version
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          node --check gemini-usage-monitor.user.js
+          node -e '
+            const fs = require("fs");
+            const src = fs.readFileSync("gemini-usage-monitor.user.js", "utf8");
+            const match = src.match(/^\/\/\s*@version\s+([^\r\n]+)/m);
+            if (!match) {
+              console.error("Missing @version header in gemini-usage-monitor.user.js");
+              process.exit(1);
+            }
+            const scriptVersion = match[1].trim();
+            const tagVersion = process.env.TAG_NAME.replace(/^v/, "");
+            if (scriptVersion !== tagVersion) {
+              console.error(`Version mismatch: @version is ${scriptVersion}, but tag is ${process.env.TAG_NAME}`);
+              process.exit(1);
+            }
+            console.log(`Validated gemini-usage-monitor.user.js v${scriptVersion}`);
+          '
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG_NAME" gemini-usage-monitor.user.js \
+            --title "$TAG_NAME" \
+            --generate-notes
