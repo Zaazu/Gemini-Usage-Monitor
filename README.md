@@ -2,11 +2,11 @@
 
 A userscript for **Tampermonkey** and **Violentmonkey** that integrates your Gemini plan usage limits (**Session** 5-hour limit and **Weekly** limit) into a slim, native-styled bar directly underneath the chat input box on `gemini.google.com`.
 
-![Close-up of the Gemini Usage Monitor bar beneath the chat input box](assets/screenshot-bar.png)
+![Close-up of the Gemini Usage Monitor bar beneath the chat input box](https://raw.githubusercontent.com/Zaazu/Gemini-Usage-Monitor/main/assets/screenshot-bar.png)
 
 > **Fork notice:** This project is a heavily modified fork of [ZeroCool22/Gemini-HUD-Limit-Monitor](https://github.com/ZeroCool22/Gemini-HUD-Limit-Monitor) ([original Greasy Fork listing](https://greasyfork.org/es/scripts/608166-gemini-hud-limit-monitor)), licensed under the MIT License. See [What changed from upstream](#what-changed-from-upstream) below.
 
-![Full Gemini page showing the usage bar integrated at the bottom](assets/screenshot-full.png)
+![Full Gemini page showing the usage bar integrated at the bottom](https://raw.githubusercontent.com/Zaazu/Gemini-Usage-Monitor/main/assets/screenshot-full.png)
 
 ## Features
 
@@ -37,8 +37,9 @@ Compared to [ZeroCool22/Gemini-HUD-Limit-Monitor](https://github.com/ZeroCool22/
 ## Installation
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/) in your browser.
-2. Install the script directly from GitHub:
-   - [**Install `gemini-usage-monitor.user.js`**](https://raw.githubusercontent.com/Zaazu/Gemini-Usage-Monitor/main/gemini-usage-monitor.user.js)
+2. Install **Gemini Usage Monitor** from either source:
+   - [**Install from Greasy Fork**](https://greasyfork.org/en/scripts/612679-gemini-usage-monitor) (recommended for automatic updates)
+   - [**Install directly from GitHub (`gemini-usage-monitor.user.js`)**](https://github.com/Zaazu/Gemini-Usage-Monitor/releases/latest/download/gemini-usage-monitor.user.js)
 3. Open [gemini.google.com](https://gemini.google.com/). The usage bar will appear beneath the chat input box and populate automatically.
 
 ## Credits
