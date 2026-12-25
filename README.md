@@ -1,3 +1,6 @@
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Me-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/zaazu)
+
+
 # Gemini Usage Monitor
 
 A userscript for **Tampermonkey** and **Violentmonkey** that integrates your Gemini plan usage limits (**Session** 5-hour limit and **Weekly** limit) into a slim, native-styled bar directly underneath the chat input box on `gemini.google.com`.
